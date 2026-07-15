@@ -12,11 +12,11 @@ export type TaskPageVoice = {
 export const taskPageVoices = {
   article: {
     eyebrow: 'Reading desk',
-    headline: 'Long-form articles with a calmer editorial rhythm.',
-    description: 'Use this page for essays, guides, explainers, and story-led posts. The layout should feel like a publication, not a directory.',
+    headline: 'Useful stories for curious minds.',
+    description: 'Explore clear explainers, practical guides and thoughtful perspectives across the subjects shaping everyday life.',
     filterLabel: 'Choose article topic',
     secondaryNote: 'Reading surfaces need space, hierarchy, and fewer distractions.',
-    chips: ['Editorial pacing', 'Topic filters', 'Long-read friendly'],
+    chips: ['Fresh perspectives', 'Practical guides', 'Clear explanations'],
   },
   classified: {
     eyebrow: 'Notice board',

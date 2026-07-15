@@ -3,16 +3,16 @@ import { slot4BrandConfig } from '@/editable/theme/brand.config'
 export const pagesContent = {
   home: {
     metadata: {
-      title: 'Stories, visuals, and discoverable content',
-      description: 'Explore articles, images, listings, and curated posts through a cleaner reading-first experience.',
+      title: 'Independent articles, ideas, and useful perspectives',
+      description: 'Read practical articles, thoughtful perspectives, and timely stories in one clear destination.',
       openGraphTitle: 'Stories, visuals, and discoverable content',
       openGraphDescription: 'Discover articles, visual posts, and connected content through a calmer reading-first experience.',
       keywords: ['story platform', 'article site', 'visual content', 'content discovery'],
     },
     hero: {
-      badge: 'Latest stories and visuals',
-      title: ['A thoughtful home for', 'stories, visuals, and discovery.'],
-      description: 'Explore fresh articles, image-led posts, and discoverable content across the platform through a calmer and clearer browsing experience.',
+      badge: 'Independent articles and ideas',
+      title: ['Ideas worth reading.', 'Stories worth sharing.'],
+      description: 'Read practical guides, thoughtful perspectives, and timely articles across a range of useful topics.',
       primaryCta: { label: 'Read latest stories', href: '/article' },
       secondaryCta: { label: 'Explore visuals', href: '/image' },
       searchPlaceholder: 'Search stories, visuals, listings, and more',
@@ -106,8 +106,8 @@ export const pagesContent = {
     },
     hero: {
       badge: 'Publishing workspace',
-      title: 'Create content for every active section.',
-      description: 'Choose the content type, add details, and prepare a clean post with images, links, summary, and body content.',
+      title: 'Create and publish a thoughtful article.',
+      description: 'Add your article details, featured image, summary, source link, and complete body content.',
     },
     formTitle: 'Content details',
     submitLabel: 'Submit content',

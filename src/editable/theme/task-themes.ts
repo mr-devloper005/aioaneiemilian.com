@@ -53,7 +53,7 @@ const base = {
 } satisfies Omit<TaskTheme, 'kicker' | 'note'>
 
 export const taskThemes: Record<TaskKey, TaskTheme> = {
-  article: { ...base, kicker: 'Articles', note: 'In-depth reads, guides and stories worth your time.' },
+  article: { ...base, kicker: 'The reading desk', note: 'Useful reporting, practical guides and thoughtful stories worth your time.', fontDisplay: "'Barlow Condensed', 'Inter', system-ui, sans-serif", bg: '#f4f3ea', raised: '#eaf3f7', text: '#16202b', muted: '#62717d', line: '#d7e0e4', accent: '#1687b8', accentSoft: '#dff3fb', glow: 'rgba(67,175,227,0.2)', radius: '0.25rem' },
   listing: { ...base, kicker: 'Businesses', note: 'Find, compare and connect with local businesses.' },
   classified: { ...base, kicker: 'Marketplace', note: 'Fresh offers and listings, ready to act on.' },
   image: { ...base, kicker: 'Photos', note: 'A visual feed of standout images and galleries.' },

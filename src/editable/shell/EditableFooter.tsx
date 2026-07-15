@@ -7,7 +7,7 @@ import { globalContent } from '@/editable/content/global.content'
 import { useEditableLocalAuthSession } from '@/editable/components/EditableLocalAuthForms'
 
 export function EditableFooter() {
-  const taskLinks = SITE_CONFIG.tasks.filter((task) => task.enabled)
+  const taskLinks = SITE_CONFIG.tasks.filter((task) => task.enabled && task.key !== 'listing')
   const year = new Date().getFullYear()
   const { session, logout } = useEditableLocalAuthSession()
 
@@ -22,14 +22,14 @@ export function EditableFooter() {
             </span>
             <span className="editable-display text-xl font-semibold tracking-[0.01em]">{SITE_CONFIG.name}</span>
           </Link>
-          <p className="mt-4 max-w-md text-sm leading-7 text-[var(--slot4-muted-text)]">{globalContent.footer?.description || SITE_CONFIG.description}</p>
+          <p className="mt-4 max-w-md text-sm leading-7 text-white/55">{globalContent.footer?.description || SITE_CONFIG.description}</p>
         </div>
 
         <div>
           <h3 className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[var(--slot4-accent)]">Explore</h3>
           <div className="mt-4 grid gap-2">
             {taskLinks.map((task) => (
-              <Link key={task.key} href={task.route} className="inline-flex items-center gap-2 text-sm font-medium text-[var(--slot4-muted-text)] transition hover:text-[var(--slot4-page-text)]">
+              <Link key={task.key} href={task.route} className="inline-flex items-center gap-2 text-sm font-medium text-white/65 transition hover:translate-x-1 hover:text-[var(--slot4-accent)]">
                 {task.label} <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             ))}
@@ -44,13 +44,13 @@ export function EditableFooter() {
               ['Contact', '/contact'],
               ...(session ? [['Create', '/create']] : [['Login', '/login'], ['Sign up', '/signup']]),
             ].map(([label, href]) => (
-              <Link key={href} href={href} className="text-sm font-medium text-[var(--slot4-muted-text)] transition hover:text-[var(--slot4-page-text)]">{label}</Link>
+              <Link key={href} href={href} className="text-sm font-medium text-white/65 transition hover:translate-x-1 hover:text-[var(--slot4-accent)]">{label}</Link>
             ))}
-            {session ? <button type="button" onClick={logout} className="text-left text-sm font-medium text-[var(--slot4-muted-text)] transition hover:text-[var(--slot4-page-text)]">Logout</button> : null}
+            {session ? <button type="button" onClick={logout} className="text-left text-sm font-medium text-white/65 transition hover:translate-x-1 hover:text-[var(--slot4-accent)]">Logout</button> : null}
           </div>
         </div>
       </div>
-      <div className="border-t border-[var(--editable-border)] px-4 py-5 text-center text-xs font-medium tracking-[0.12em] text-[var(--slot4-muted-text)]">
+      <div className="border-t border-white/10 px-4 py-5 text-center text-xs font-medium tracking-[0.12em] text-white/45">
         © {year} {SITE_CONFIG.name}. All rights reserved.
       </div>
     </footer>
