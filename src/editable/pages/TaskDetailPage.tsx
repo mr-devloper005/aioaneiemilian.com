@@ -192,18 +192,35 @@ function BackLink({ task }: { task: TaskKey }) {
 // ----- Article: a quiet, centred reading column -----
 function ArticleDetail({ post, related, comments }: { post: SitePost; related: SitePost[]; comments: Array<{ id: string; name: string; comment: string; createdAt: string }> }) {
   const images = getImages(post)
+  const intro = leadText(post)
   return (
     <>
-      <article className="mx-auto max-w-4xl px-6 py-14 sm:py-20">
-        <BackLink task="article" />
-        <p className="mt-10 text-xs font-medium uppercase tracking-[0.28em] text-[var(--tk-accent)]">{categoryOf(post, 'Article')}</p>
-        <h1 className="editable-display mt-5 text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-[3.4rem]">{post.title}</h1>
-        <div className="mt-6 text-sm text-[var(--tk-muted)]">
-          <span>{SITE_CONFIG.name}</span>
+      <article>
+        <header className="bg-[var(--slot4-ink)] text-white">
+          <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16 lg:px-8">
+            <Link href="/article" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-white/55 transition hover:text-[var(--tk-accent)]"><ArrowLeft className="h-4 w-4" /> All articles</Link>
+            <div className="mt-10 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.24em] text-[var(--tk-accent)]"><span>{categoryOf(post, 'Article')}</span><span className="h-px w-10 bg-[var(--tk-accent)]" /></div>
+            <h1 className="editable-display mt-5 max-w-4xl text-balance text-5xl font-semibold leading-[.98] tracking-[-0.02em] sm:text-6xl lg:text-7xl">{post.title}</h1>
+            {intro ? <p className="mt-6 max-w-3xl text-lg leading-8 text-white/65">{intro}</p> : null}
+            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5 text-xs font-semibold uppercase tracking-[.13em] text-white/45"><span>Published by {SITE_CONFIG.name}</span><span>•</span><span>Independent reading</span></div>
+          </div>
+        </header>
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          {images[0] ? <figure className="-mt-px border-x border-b border-[var(--tk-line)] bg-white p-2 shadow-[0_20px_60px_rgba(15,35,50,.12)] sm:p-3"><img src={images[0]} alt={post.title || 'Article cover'} className="aspect-[16/8] w-full object-cover" /></figure> : null}
+          <div className="mx-auto grid max-w-5xl gap-10 py-12 lg:grid-cols-[minmax(0,720px)_220px] lg:py-16">
+            <div className="min-w-0">
+              <BodyContent post={post} />
+              <div className="mt-12 border-t border-[var(--tk-line)] pt-10"><EditableArticleComments slug={post.slug} comments={comments} /></div>
+            </div>
+            <aside className="hidden lg:block">
+              <div className="sticky top-28 border-l-2 border-[var(--tk-accent)] pl-5">
+                <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[var(--tk-accent)]">Reading note</p>
+                <p className="mt-3 text-sm leading-6 text-[var(--tk-muted)]">Explore the complete article, then continue with related perspectives selected below.</p>
+                <Link href="/article" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--tk-accent)]">More articles <ArrowUpRight className="h-4 w-4" /></Link>
+              </div>
+            </aside>
+          </div>
         </div>
-        {images[0] ? <img src={images[0]} alt="" className="mt-10 aspect-[16/9] w-full rounded-[var(--tk-radius)] border border-[var(--tk-line)] object-cover" /> : null}
-        <BodyContent post={post} />
-        <EditableArticleComments slug={post.slug} comments={comments} />
       </article>
       <RelatedStrip task="article" related={related} />
     </>
@@ -567,4 +584,3 @@ function RelatedCard({ task, post, grid = false }: { task: TaskKey; post: SitePo
     </Link>
   )
 }
-

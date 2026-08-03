@@ -110,22 +110,22 @@ export function TaskArchiveView({ task, posts, pagination, category, basePath }:
   return (
     <EditableSiteShell>
       <main style={taskThemeStyle(task)} className="min-h-screen bg-[var(--tk-bg)] text-[var(--tk-text)]">
-        <header className="relative overflow-hidden border-b border-[var(--tk-line)]">
+        <header className={`relative overflow-hidden border-b border-[var(--tk-line)] ${task === 'article' ? 'bg-[var(--slot4-ink)] text-white' : ''}`}>
           <div className="pointer-events-none absolute inset-x-0 -top-40 h-96 bg-[radial-gradient(60%_60%_at_50%_0%,var(--tk-glow),transparent_70%)]" />
-          <div className="relative mx-auto max-w-[var(--editable-container)] px-6 py-20 sm:py-28 lg:px-8">
+          <div className={`relative mx-auto max-w-[var(--editable-container)] px-6 lg:px-8 ${task === 'article' ? 'py-12 sm:py-16' : 'py-20 sm:py-28'}`}>
             <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.34em] text-[var(--tk-accent)]">
               <span>{theme.kicker}</span>
               <span className="h-1 w-1 rounded-full bg-[var(--tk-accent)] opacity-50" />
-              <span className="text-[var(--tk-muted)]">{label}</span>
+              <span className={task === 'article' ? 'text-white/45' : 'text-[var(--tk-muted)]'}>{label}</span>
             </div>
             <h1 className="editable-display mt-6 max-w-3xl text-balance text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
               {voice?.headline || `Browse ${label}`}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--tk-muted)]">{voice?.description || theme.note}</p>
+            <p className={`mt-5 max-w-2xl text-lg leading-8 ${task === 'article' ? 'text-white/65' : 'text-[var(--tk-muted)]'}`}>{voice?.description || theme.note}</p>
             {voice?.chips?.length ? (
               <div className="mt-8 flex flex-wrap gap-2.5">
                 {voice.chips.map((chip) => (
-                  <span key={chip} className="rounded-full border border-[var(--tk-line)] bg-[var(--tk-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--tk-muted)]">{chip}</span>
+                  <span key={chip} className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${task === 'article' ? 'border-white/15 bg-white/5 text-white/65' : 'border-[var(--tk-line)] bg-[var(--tk-surface)] text-[var(--tk-muted)]'}`}>{chip}</span>
                 ))}
               </div>
             ) : null}
@@ -153,7 +153,7 @@ export function TaskArchiveView({ task, posts, pagination, category, basePath }:
           </div>
         </header>
 
-        <section className="mx-auto max-w-[var(--editable-container)] px-6 py-16 sm:py-20 lg:px-8">
+        <section className="mx-auto max-w-[var(--editable-container)] px-6 py-10 sm:py-14 lg:px-8">
           {posts.length ? (
             <div className={taskGrid[task]}>
               {posts.map((post, index) => <ArchivePostCard key={post.id || post.slug} post={post} task={task} basePath={basePath} index={index} />)}
@@ -237,8 +237,8 @@ function ArticleArchiveCard({ post, href, index }: { post: SitePost; href: strin
   const image = getImage(post)
   const category = getCategory(post, 'Article')
   return (
-    <Link href={href} className={`${cardBase} overflow-hidden`}>
-      <div className="aspect-[16/10] overflow-hidden bg-[var(--tk-raised)]">
+    <Link href={href} className={`${cardBase} overflow-hidden ${index === 0 ? 'md:col-span-2 xl:col-span-2' : ''}`}>
+      <div className={`overflow-hidden bg-[var(--tk-raised)] ${index === 0 ? 'aspect-[16/8]' : 'aspect-[16/10]'}`}>
         <img src={image} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
       </div>
       <div className="p-6 sm:p-7">
@@ -246,9 +246,8 @@ function ArticleArchiveCard({ post, href, index }: { post: SitePost; href: strin
           <span>{category}</span>
           <span className="text-[var(--tk-muted)]">· No. {String(index + 1).padStart(2, '0')}</span>
         </div>
-        <h2 className="editable-display mt-3 text-2xl font-semibold leading-snug tracking-[-0.02em]">{post.title}</h2>
-        <RatingLine post={post} />
-        <p className="mt-3 line-clamp-2 text-[15px] leading-7 text-[var(--tk-muted)]">{getSummary(post)}</p>
+        <h2 className={`editable-display mt-3 font-semibold leading-[1.05] tracking-[-0.02em] ${index === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>{post.title}</h2>
+        {getSummary(post) ? <p className={`mt-3 text-[15px] leading-7 text-[var(--tk-muted)] ${index === 0 ? 'line-clamp-3 max-w-3xl' : 'line-clamp-2'}`}>{getSummary(post)}</p> : null}
         <CardArrow label="Read article" />
       </div>
     </Link>
