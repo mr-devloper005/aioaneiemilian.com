@@ -3,9 +3,8 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, Search, UserPlus, LogIn, X, PlusCircle } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { SITE_CONFIG } from '@/lib/site-config'
-import { globalContent } from '@/editable/content/global.content'
 import { useEditableLocalAuthSession } from '@/editable/components/EditableLocalAuthForms'
 
 export function EditableNavbar() {
@@ -13,94 +12,98 @@ export function EditableNavbar() {
   const pathname = usePathname()
   const { session, logout } = useEditableLocalAuthSession()
   const navItems = useMemo(
-    () => SITE_CONFIG.tasks.filter((task) => task.enabled).map((task) => ({ label: task.label, href: task.route })),
+    () => SITE_CONFIG.tasks.filter((task) => task.enabled).map((task) => ({ label: task.label, href: task.route, key: task.key })),
     []
   )
 
   return (
-    <header className="sticky top-0 z-50 bg-[var(--editable-nav-bg)]/96 text-[var(--editable-nav-text)] backdrop-blur-md">
-      <div className="h-[3px] bg-[linear-gradient(90deg,transparent_0%,var(--slot4-accent)_20%,var(--slot4-accent)_80%,transparent_100%)]" />
+    <header className="sticky top-0 z-50 bg-[#2b2b2b] text-white shadow-lg">
+      <nav className="mx-auto flex min-h-[56px] w-full max-w-[var(--editable-container)] items-center gap-3 px-4 sm:px-6 lg:px-8">
 
-      <nav className="mx-auto flex min-h-[76px] w-full max-w-[var(--editable-container)] items-center gap-5 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group flex shrink-0 items-center gap-3 border-r border-[var(--editable-border)] pr-5">
-          <span className="flex h-11 w-11 items-center justify-center border border-[var(--slot4-accent)]/45 bg-[var(--slot4-surface-bg)] transition group-hover:border-[var(--slot4-accent)]">
-            <img src="/favicon.png?v=20260413" alt={SITE_CONFIG.name} className="h-8 w-8 object-contain" />
-          </span>
-          <span className="hidden min-w-0 md:block">
-            <span className="editable-display block max-w-[200px] truncate text-xl font-semibold leading-none tracking-[0.01em]">{SITE_CONFIG.name}</span>
-            <span className="mt-1 block max-w-[200px] truncate text-[10px] font-medium uppercase tracking-[0.26em] text-[var(--slot4-muted-text)]">
-              {globalContent.nav?.tagline || SITE_CONFIG.tagline}
-            </span>
+        {/* Logo */}
+        <Link href="/" className="flex shrink-0 items-center gap-2 pr-3">
+          <img
+            src="/favicon.jpg"
+            alt={SITE_CONFIG.name}
+            className="h-10 w-10 rounded object-contain"
+          />
+          <span className="hidden text-lg font-bold leading-tight tracking-tight text-white sm:block">
+            {SITE_CONFIG.name}
           </span>
         </Link>
 
-        <div className="hidden items-stretch gap-0 lg:flex">
-          {navItems.slice(0, 5).map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative flex items-center px-4 text-[11px] font-semibold uppercase tracking-[0.22em] transition ${
-                  active ? 'text-[var(--slot4-accent)]' : 'text-[var(--slot4-muted-text)] hover:text-[var(--slot4-page-text)]'
-                }`}
-              >
-                {item.label}
-                {active ? <span className="absolute inset-x-3 bottom-0 h-[2px] bg-[var(--slot4-accent)]" /> : null}
-              </Link>
-            )
-          })}
-        </div>
-
-        <form action="/search" className="mx-auto hidden min-w-0 flex-1 justify-center md:flex">
-          <label className="flex w-full max-w-md items-center gap-2 border-b border-[var(--slot4-accent)]/30 pb-2 transition focus-within:border-[var(--slot4-accent)]">
-            <Search className="h-4 w-4 shrink-0 text-[var(--slot4-accent)]" />
-            <input
-              name="q"
-              type="search"
-              placeholder="Search posts"
-              className="min-w-0 flex-1 bg-transparent text-sm font-medium outline-none placeholder:text-[var(--slot4-muted-text)]"
-            />
-          </label>
+        {/* Inline search form */}
+        <form action="/search" className="hidden flex-1 items-stretch overflow-hidden rounded-sm border border-[#444] md:flex" style={{ maxWidth: 560 }}>
+          <select
+            name="category"
+            className="cursor-pointer border-r border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 outline-none"
+            style={{ minWidth: 170 }}
+          >
+            <option value="">Select a Category</option>
+            {navItems.map((item) => (
+              <option key={item.key} value={item.key}>{item.label}</option>
+            ))}
+          </select>
+          <input
+            name="q"
+            type="text"
+            placeholder="Zip Code / Search…"
+            className="min-w-0 flex-1 bg-white px-3 py-2 text-sm text-gray-700 outline-none"
+          />
+          <button
+            type="submit"
+            className="shrink-0 bg-[#f0a020] px-5 py-2 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-95"
+          >
+            Search
+          </button>
         </form>
 
+        {/* Right-side actions */}
         <div className="ml-auto flex shrink-0 items-center gap-2">
           {session ? (
             <>
               <Link
                 href="/create"
-                className="hidden items-center gap-2 border border-[var(--slot4-accent)] bg-[var(--editable-cta-bg)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--editable-cta-text)] transition hover:opacity-90 sm:inline-flex"
+                className="hidden items-center rounded-none bg-[#4ba300] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition hover:brightness-95 sm:inline-flex"
               >
-                <PlusCircle className="h-3.5 w-3.5" /> Create
+                + Create
               </Link>
               <button
                 type="button"
                 onClick={logout}
-                className="hidden items-center gap-2 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--slot4-muted-text)] transition hover:text-[var(--slot4-page-text)] sm:inline-flex"
+                className="hidden px-2 py-1.5 text-xs font-semibold uppercase tracking-wide text-white/70 transition hover:text-white sm:inline-flex"
               >
-                Logout
+                Log Out
               </button>
             </>
           ) : (
             <>
               <Link
-                href="/login"
-                className="hidden items-center gap-2 border border-[var(--editable-border)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--slot4-muted-text)] transition hover:border-[var(--slot4-accent)]/40 hover:text-[var(--slot4-page-text)] sm:inline-flex"
+                href="/signup"
+                className="hidden items-center bg-[#4ba300] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition hover:brightness-95 sm:inline-flex"
               >
-                <LogIn className="h-3.5 w-3.5" /> Login
+                Become a Pro
               </Link>
               <Link
                 href="/signup"
-                className="hidden items-center gap-2 border border-[var(--slot4-accent)] bg-[var(--editable-cta-bg)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--editable-cta-text)] transition hover:opacity-90 sm:inline-flex"
+                className="hidden px-2 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white/70 transition hover:text-white sm:inline-flex"
               >
-                <UserPlus className="h-3.5 w-3.5" /> Sign up
+                Sign Up
+              </Link>
+              <Link
+                href="/login"
+                className="hidden px-2 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white/70 transition hover:text-white sm:inline-flex"
+              >
+                Log In
               </Link>
             </>
           )}
+
+          {/* Mobile menu toggle */}
           <button
             type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="border border-[var(--editable-border)] bg-[var(--slot4-surface-bg)] p-2 lg:hidden"
+            onClick={() => setOpen((v) => !v)}
+            className="border border-white/20 p-2 lg:hidden"
             aria-label="Toggle menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -108,26 +111,37 @@ export function EditableNavbar() {
         </div>
       </nav>
 
-      <div className="h-px bg-[var(--editable-border)]" />
-
+      {/* Mobile drawer */}
       {open ? (
-        <div className="border-t border-[var(--editable-border)] bg-[var(--editable-nav-bg)] px-4 py-5 lg:hidden">
-          <form action="/search" className="mb-5 flex items-center gap-2 border-b border-[var(--slot4-accent)]/30 pb-2">
-            <Search className="h-4 w-4 text-[var(--slot4-accent)]" />
-            <input name="q" type="search" placeholder="Search posts" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--slot4-muted-text)]" />
+        <div className="border-t border-white/10 bg-[#2b2b2b] px-4 py-5 lg:hidden">
+          <form action="/search" className="mb-4 flex overflow-hidden border border-white/20">
+            <input
+              name="q"
+              type="search"
+              placeholder="Search…"
+              className="min-w-0 flex-1 bg-[#3a3a3a] px-3 py-2 text-sm text-white outline-none placeholder:text-white/40"
+            />
+            <button type="submit" className="bg-[#f0a020] px-4 py-2 text-sm font-bold text-white">Search</button>
           </form>
           <div className="grid gap-1">
-            {[{ label: 'Home', href: '/' }, ...navItems, { label: 'Contact', href: '/contact' }, ...(session ? [{ label: 'Create', href: '/create' }] : [{ label: 'Login', href: '/login' }, { label: 'Sign up', href: '/signup' }])].map((item) => {
+            {[
+              { label: 'Home', href: '/' },
+              ...navItems,
+              { label: 'Contact', href: '/contact' },
+              ...(session
+                ? [{ label: 'Create', href: '/create' }]
+                : [{ label: 'Login', href: '/login' }, { label: 'Sign Up', href: '/signup' }]),
+            ].map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`border-l-2 px-4 py-3 text-sm font-semibold uppercase tracking-[0.16em] ${
+                  className={`border-l-2 px-4 py-3 text-sm font-semibold uppercase tracking-[0.14em] ${
                     active
-                      ? 'border-[var(--slot4-accent)] bg-[var(--slot4-surface-bg)] text-[var(--slot4-accent)]'
-                      : 'border-transparent text-[var(--slot4-muted-text)] hover:border-[var(--slot4-accent)]/40 hover:bg-[var(--slot4-surface-bg)]'
+                      ? 'border-[#f0a020] bg-white/5 text-[#f0a020]'
+                      : 'border-transparent text-white/70 hover:border-[#f0a020]/50 hover:bg-white/5 hover:text-white'
                   }`}
                 >
                   {item.label}

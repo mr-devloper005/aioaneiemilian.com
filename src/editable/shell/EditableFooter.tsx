@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
 import { SITE_CONFIG } from '@/lib/site-config'
 import { globalContent } from '@/editable/content/global.content'
 import { useEditableLocalAuthSession } from '@/editable/components/EditableLocalAuthForms'
@@ -12,46 +11,98 @@ export function EditableFooter() {
   const { session, logout } = useEditableLocalAuthSession()
 
   return (
-    <footer className="border-t border-[var(--editable-border)] bg-[var(--editable-footer-bg)] text-[var(--editable-footer-text)]">
-      <div className="h-[2px] bg-[linear-gradient(90deg,transparent_0%,var(--slot4-accent)_50%,transparent_100%)]" />
-      <div className="mx-auto grid max-w-[var(--editable-container)] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
+    <footer style={{ background: '#2b2b2b', color: '#cccccc' }}>
+      {/* Main columns */}
+      <div className="mx-auto grid max-w-[var(--editable-container)] gap-8 px-4 py-12 sm:px-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+
+        {/* Column 1 — Brand */}
         <div>
-          <Link href="/" className="inline-flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center border border-[var(--slot4-accent)]/40 bg-[var(--slot4-surface-bg)]">
-              <img src="/favicon.png?v=20260413" alt={SITE_CONFIG.name} className="h-8 w-8 object-contain" />
-            </span>
-            <span className="editable-display text-xl font-semibold tracking-[0.01em]">{SITE_CONFIG.name}</span>
+          <Link href="/" className="mb-4 inline-flex items-center gap-2.5">
+            <img src="/favicon.jpg" alt={SITE_CONFIG.name} className="h-10 w-10 rounded object-contain" />
+            <span className="text-xl font-bold tracking-tight text-white">{SITE_CONFIG.name}</span>
           </Link>
-          <p className="mt-4 max-w-md text-sm leading-7 text-[var(--slot4-muted-text)]">{globalContent.footer?.description || SITE_CONFIG.description}</p>
+          <p className="text-sm leading-7" style={{ color: '#aaaaaa' }}>
+            {globalContent.footer?.description || SITE_CONFIG.description}
+          </p>
         </div>
 
+        {/* Column 2 — Explore */}
         <div>
-          <h3 className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[var(--slot4-accent)]">Explore</h3>
-          <div className="mt-4 grid gap-2">
+          <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.22em]" style={{ color: '#f0a020' }}>Explore</h3>
+          <div className="grid gap-2">
             {taskLinks.map((task) => (
-              <Link key={task.key} href={task.route} className="inline-flex items-center gap-2 text-sm font-medium text-[var(--slot4-muted-text)] transition hover:text-[var(--slot4-page-text)]">
-                {task.label} <ArrowUpRight className="h-3.5 w-3.5" />
+              <Link
+                key={task.key}
+                href={task.route}
+                className="text-sm transition hover:text-white"
+                style={{ color: '#aaaaaa' }}
+              >
+                {task.label}
               </Link>
             ))}
           </div>
         </div>
 
+        {/* Column 3 — Company */}
         <div>
-          <h3 className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[var(--slot4-accent)]">Site</h3>
-          <div className="mt-4 grid gap-2">
-            {[
-              ['About', '/about'],
-              ['Contact', '/contact'],
-              ...(session ? [['Create', '/create']] : [['Login', '/login'], ['Sign up', '/signup']]),
-            ].map(([label, href]) => (
-              <Link key={href} href={href} className="text-sm font-medium text-[var(--slot4-muted-text)] transition hover:text-[var(--slot4-page-text)]">{label}</Link>
+          <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.22em]" style={{ color: '#f0a020' }}>Company</h3>
+          <div className="grid gap-2">
+            {(
+              [
+                ['Home', '/'],
+                ['About', '/about'],
+                ['Contact', '/contact'],
+                ...(session
+                  ? [['Create', '/create']]
+                  : [['Login', '/login'], ['Sign Up', '/signup']]),
+              ] as [string, string][]
+            ).map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                className="text-sm transition hover:text-white"
+                style={{ color: '#aaaaaa' }}
+              >
+                {label}
+              </Link>
             ))}
-            {session ? <button type="button" onClick={logout} className="text-left text-sm font-medium text-[var(--slot4-muted-text)] transition hover:text-[var(--slot4-page-text)]">Logout</button> : null}
+            {session ? (
+              <button
+                type="button"
+                onClick={logout}
+                className="text-left text-sm transition hover:text-white"
+                style={{ color: '#aaaaaa' }}
+              >
+                Log Out
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Column 4 — Featured Categories */}
+        <div>
+          <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.22em]" style={{ color: '#f0a020' }}>Featured Categories</h3>
+          <div className="flex flex-wrap gap-x-3 gap-y-2">
+            {taskLinks.map((task) => (
+              <Link
+                key={task.key}
+                href={task.route}
+                className="text-sm transition hover:text-white"
+                style={{ color: '#aaaaaa' }}
+              >
+                {task.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
-      <div className="border-t border-[var(--editable-border)] px-4 py-5 text-center text-xs font-medium tracking-[0.12em] text-[var(--slot4-muted-text)]">
-        © {year} {SITE_CONFIG.name}. All rights reserved.
+
+      {/* Bottom bar */}
+      <div
+        className="px-4 py-5 text-center text-xs"
+        style={{ borderTop: '1px solid rgba(255,255,255,0.08)', color: '#888888' }}
+      >
+        © {year} {SITE_CONFIG.name} · All Rights Reserved.
       </div>
     </footer>
   )
